@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visit Maduruoya | Explore the Untamed Beauty</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        accent: '#fbbf24',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for Hero Overlay and Animations */
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1586521995568-39abaa0c2311?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .card-zoom-image {
+            transition: transform 0.5s ease;
+        }
+        
+        .group:hover .card-zoom-image {
+            transform: scale(1.1);
+        }
+
+        /* Hide scrollbar for clean look in galleries */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+    <!-- Navigation Header -->
+    <header class="fixed w-full top-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-leaf text-primary-500 text-3xl mr-2"></i>
+                    <span class="font-bold text-2xl tracking-tight text-white drop-shadow-md" id="logo-text">Visit Maduruoya</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-white font-medium hover:text-primary-400 transition-colors nav-link">Home</a>
+                    <a href="#about" class="text-white font-medium hover:text-primary-400 transition-colors nav-link">About Us</a>
+                    <a href="#destinations" class="text-white font-medium hover:text-primary-400 transition-colors nav-link">Destinations</a>
+                    <a href="#activities" class="text-white font-medium hover:text-primary-400 transition-colors nav-link">Activities</a>
+                    <a href="#contact" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-2 rounded-full font-medium transition-colors shadow-lg">Book Now</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-primary-400 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="#home" class="text-gray-800 font-medium px-3 py-3 rounded-md hover:bg-primary-50 hover:text-primary-600 mobile-link">Home</a>
+                <a href="#about" class="text-gray-800 font-medium px-3 py-3 rounded-md hover:bg-primary-50 hover:text-primary-600 mobile-link">About Us</a>
+                <a href="#destinations" class="text-gray-800 font-medium px-3 py-3 rounded-md hover:bg-primary-50 hover:text-primary-600 mobile-link">Destinations</a>
+                <a href="#activities" class="text-gray-800 font-medium px-3 py-3 rounded-md hover:bg-primary-50 hover:text-primary-600 mobile-link">Activities</a>
+                <a href="#contact" class="bg-primary-600 text-white font-medium px-3 py-3 rounded-md text-center mt-4">Book Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative">
+        <div class="text-center px-4 max-w-4xl mx-auto z-10 mt-20">
+            <span class="text-primary-400 font-semibold tracking-wider uppercase text-sm md:text-base mb-4 block">Sri Lanka's Hidden Gem</span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                Discover the Untamed Beauty of <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent">Maduruoya</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto drop-shadow-md">
+                Experience raw wilderness, ancient mysteries, and breathtaking landscapes. Your unforgettable adventure begins here.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#destinations" class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:-translate-y-1 shadow-xl">Explore Destinations</a>
+                <a href="#activities" class="bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/50 text-white px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:-translate-y-1">View Activities</a>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <a href="#about" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce text-3xl">
+            <i class="fa-solid fa-angle-down"></i>
+        </a>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative group">
+                    <img src="https://images.unsplash.com/photo-1544719266-9ab5f1710972?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Elephants in Maduruoya" class="rounded-2xl shadow-2xl z-10 relative object-cover h-[500px] w-full">
+                    <div class="absolute -bottom-6 -right-6 w-full h-full border-4 border-primary-500 rounded-2xl z-0 transition-transform group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute top-8 -left-8 bg-white p-4 rounded-xl shadow-xl z-20 hidden md:block">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-primary-100 p-3 rounded-full text-primary-600">
+                                <i class="fa-solid fa-star text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-800 text-lg">10+ Years</p>
+                                <p class="text-sm text-gray-500">Local Experience</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="inline-block px-4 py-2 bg-primary-50 text-primary-700 rounded-full font-semibold text-sm mb-4">
+                        About Visit Maduruoya
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">We Guide You to the Heart of Nature</h2>
+                    <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                        Welcome to <strong>Visit Maduruoya</strong>, your premier travel and tourism partner dedicated to uncovering the majestic beauty of Sri Lanka's dry zone. We specialize in curating authentic, immersive experiences that connect you with nature, history, and local culture.
+                    </p>
+                    <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                        Whether you are seeking the thrill of a wild elephant encounter, the serenity of ancient ruins, or an adrenaline-pumping mountain hike, our expert local guides ensure a safe, sustainable, and unforgettable journey.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-compass text-primary-500 text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Expert Guides</h4>
+                                <p class="text-sm text-gray-500">Deep local knowledge</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-leaf text-primary-500 text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Eco-Friendly</h4>
+                                <p class="text-sm text-gray-500">Sustainable tourism</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-shield-halved text-primary-500 text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Safe Travel</h4>
+                                <p class="text-sm text-gray-500">Your security first</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-camera text-primary-500 text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Memorable</h4>
+                                <p class="text-sm text-gray-500">Picture perfect moments</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="py-20 md:py-32 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-block px-4 py-2 bg-primary-50 text-primary-700 rounded-full font-semibold text-sm mb-4">
+                    Top Locations
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mb-6">Explore Our Destinations</h2>
+                <p class="text-gray-600 text-lg">From vast national parks to ancient sacred temples, discover the iconic landmarks that make the Maduruoya region extraordinary.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Destination 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow group relative">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1588335967016-d35222db2a24?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Maduruoya National Park" class="w-full h-full object-cover card-zoom-image">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative bg-white">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Maduruoya National Park</h3>
+                        <p class="text-gray-600 text-sm mb-4">Witness herds of majestic Asian elephants and diverse endemic wildlife in their natural habitat.</p>
+                        <a href="#contact" class="text-primary-600 font-semibold hover:text-primary-800 flex items-center">
+                            Plan Visit <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Destination 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow group relative">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1582293041079-7814c2f12063?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Maduruoya Reservoir" class="w-full h-full object-cover card-zoom-image">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative bg-white">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Maduruoya Reservoir</h3>
+                        <p class="text-gray-600 text-sm mb-4">A magnificent man-made marvel surrounded by lush mountains, perfect for sunset views.</p>
+                        <a href="#contact" class="text-primary-600 font-semibold hover:text-primary-800 flex items-center">
+                            Plan Visit <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Destination 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow group relative">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1621360057088-751bd73c6b22?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pimburaththewa Tank" class="w-full h-full object-cover card-zoom-image">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative bg-white">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Pimburaththewa Tank</h3>
+                        <p class="text-gray-600 text-sm mb-4">A tranquil inland water body ideal for bird watching, fishing, and peaceful boat rides.</p>
+                        <a href="#contact" class="text-primary-600 font-semibold hover:text-primary-800 flex items-center">
+                            Plan Visit <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Destination 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow group relative">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1624514134748-0387ba22b9d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Danigala Alien Mountain" class="w-full h-full object-cover card-zoom-image">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative bg-white">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Danigala - Alien Mountain</h3>
+                        <p class="text-gray-600 text-sm mb-4">Hike the legendary circular rock formation known for its unique shape and historical mysteries.</p>
+                        <a href="#contact" class="text-primary-600 font-semibold hover:text-primary-800 flex items-center">
+                            Plan Visit <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Destination 5 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow group relative">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Henannegala Ancient Temple" class="w-full h-full object-cover card-zoom-image">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative bg-white">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Henannegala Temple</h3>
+                        <p class="text-gray-600 text-sm mb-4">Discover ancient rock inscriptions and ruins hidden deep within the lush jungle.</p>
+                        <a href="#contact" class="text-primary-600 font-semibold hover:text-primary-800 flex items-center">
+                            Plan Visit <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Destination 6 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow group relative">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1505761671935-60b31742ce11?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mahaoya Hot water springs" class="w-full h-full object-cover card-zoom-image">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative bg-white">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Mahaoya Hot Springs</h3>
+                        <p class="text-gray-600 text-sm mb-4">Rejuvenate in natural therapeutic thermal springs known for their healing properties.</p>
+                        <a href="#contact" class="text-primary-600 font-semibold hover:text-primary-800 flex items-center">
+                            Plan Visit <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Destination 7 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow group relative">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1600275669439-14e40452d20b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kandegama Dhananjaya ancient temple" class="w-full h-full object-cover card-zoom-image">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative bg-white">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Kandegama Dhananjaya</h3>
+                        <p class="text-gray-600 text-sm mb-4">An awe-inspiring ancient rock temple featuring intricate carvings and peaceful surroundings.</p>
+                        <a href="#contact" class="text-primary-600 font-semibold hover:text-primary-800 flex items-center">
+                            Plan Visit <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Destination 8 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow group relative">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1580132890666-419b4b0853fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Polonnaruwa Gal Viharaya" class="w-full h-full object-cover card-zoom-image">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative bg-white">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Polonnaruwa Gal Viharaya</h3>
+                        <p class="text-gray-600 text-sm mb-4">Marvel at the colossal Buddha statues carved directly into solid granite at this UNESCO site.</p>
+                        <a href="#contact" class="text-primary-600 font-semibold hover:text-primary-800 flex items-center">
+                            Plan Visit <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="py-20 md:py-32 bg-primary-900 text-white relative overflow-hidden">
+        <!-- Decorative Background Pattern -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row gap-12 items-center mb-16">
+                <div class="md:w-1/2">
+                    <div class="inline-block px-4 py-2 bg-primary-800 text-primary-200 rounded-full font-semibold text-sm mb-4 border border-primary-700">
+                        Extra Activities
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6">Elevate Your Adventure</h2>
+                    <p class="text-primary-100 text-lg">Make the most of your trip with our specialized outdoor activities. Whether you want to relax or get your adrenaline pumping, we have something for everyone.</p>
+                </div>
+                <div class="md:w-1/2 flex justify-end">
+                    <a href="#contact" class="border-2 border-white hover:bg-white hover:text-primary-900 px-8 py-4 rounded-full font-bold text-lg transition-colors">Customize Your Tour</a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Activity 1 -->
+                <div class="bg-primary-800/50 backdrop-blur-sm border border-primary-700 p-8 rounded-2xl hover:bg-primary-800 transition-colors group">
+                    <div class="w-16 h-16 bg-primary-700 rounded-xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-campground text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Night Camping</h3>
+                    <p class="text-primary-200">Camp under the stars on the mountain. Includes gear, bonfire, and traditional BBQ dinner.</p>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="bg-primary-800/50 backdrop-blur-sm border border-primary-700 p-8 rounded-2xl hover:bg-primary-800 transition-colors group">
+                    <div class="w-16 h-16 bg-primary-700 rounded-xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-sailboat text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Oruwa Boat Riding</h3>
+                    <p class="text-primary-200">Experience a peaceful ride on a traditional Sri Lankan outrigger canoe across the calm reservoir.</p>
+                </div>
+
+                <!-- Activity 3 -->
+                <div class="bg-primary-800/50 backdrop-blur-sm border border-primary-700 p-8 rounded-2xl hover:bg-primary-800 transition-colors group">
+                    <div class="w-16 h-16 bg-primary-700 rounded-xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-camera-retro text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Wildlife Photoshoot</h3>
+                    <p class="text-primary-200">Guided photography tours with experts to help you capture the perfect shot of elusive wildlife.</p>
+                </div>
+
+                <!-- Activity 4 -->
+                <div class="bg-primary-800/50 backdrop-blur-sm border border-primary-700 p-8 rounded-2xl hover:bg-primary-800 transition-colors group">
+                    <div class="w-16 h-16 bg-primary-700 rounded-xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-water text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Spillway Bathing</h3>
+                    <p class="text-primary-200">Cool off safely in the refreshing waters of the Maduruoya reservoir spillway area.</p>
+                </div>
+
+                <!-- Activity 5 -->
+                <div class="bg-primary-800/50 backdrop-blur-sm border border-primary-700 p-8 rounded-2xl hover:bg-primary-800 transition-colors group">
+                    <div class="w-16 h-16 bg-primary-700 rounded-xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-car-side text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Maduruoya Road Trip</h3>
+                    <p class="text-primary-200">Scenic drives through jungles and villages with a local guide in comfortable off-road vehicles.</p>
+                </div>
+
+                <!-- Activity 6 -->
+                <div class="bg-primary-800/50 backdrop-blur-sm border border-primary-700 p-8 rounded-2xl hover:bg-primary-800 transition-colors group">
+                    <div class="w-16 h-16 bg-primary-700 rounded-xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-binoculars text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Wild Animal Watching</h3>
+                    <p class="text-primary-200">Early morning or late evening safaris dedicated to tracking and observing animals undisturbed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact Section -->
+    <footer id="contact" class="bg-gray-900 text-gray-300 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand Col -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <i class="fa-solid fa-leaf text-primary-500 text-3xl mr-2"></i>
+                        <span class="font-bold text-2xl tracking-tight text-white">Visit Maduruoya</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Your trusted partner for authentic adventures in Sri Lanka. We bring you closer to nature, history, and the untamed beauty of the Maduruoya region.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="hover:text-primary-500 transition-colors flex items-center"><i class="fa-solid fa-chevron-right text-xs mr-2 text-primary-500"></i> Home</a></li>
+                        <li><a href="#about" class="hover:text-primary-500 transition-colors flex items-center"><i class="fa-solid fa-chevron-right text-xs mr-2 text-primary-500"></i> About Us</a></li>
+                        <li><a href="#destinations" class="hover:text-primary-500 transition-colors flex items-center"><i class="fa-solid fa-chevron-right text-xs mr-2 text-primary-500"></i> Destinations</a></li>
+                        <li><a href="#activities" class="hover:text-primary-500 transition-colors flex items-center"><i class="fa-solid fa-chevron-right text-xs mr-2 text-primary-500"></i> Activities</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-6">Contact Us</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-location-dot mt-1 mr-3 text-primary-500"></i>
+                            <span>123 Safari Road,<br>Maduruoya, Sri Lanka</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-phone mr-3 text-primary-500"></i>
+                            <span>+94 77 123 4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-envelope mr-3 text-primary-500"></i>
+                            <span>hello@visitmaduruoya.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-6">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>
+                    <form class="flex flex-col space-y-3" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                        <input type="email" placeholder="Enter your email" required class="bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:border-primary-500 w-full">
+                        <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-3 rounded-lg font-bold transition-colors w-full">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 mt-8 text-center text-gray-500 text-sm">
+                <p>&copy; <span id="year"></span> Visit Maduruoya. All Rights Reserved. Designed for Adventure.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const logoText = document.getElementById('logo-text');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md');
+                logoText.classList.remove('text-white');
+                logoText.classList.add('text-gray-900');
+                mobileBtn.classList.remove('text-white');
+                mobileBtn.classList.add('text-gray-900');
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-gray-700');
+                });
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md');
+                logoText.classList.remove('text-gray-900');
+                logoText.classList.add('text-white');
+                mobileBtn.classList.remove('text-gray-900');
+                mobileBtn.classList.add('text-white');
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('text-gray-700');
+                    link.classList.add('text-white');
+                });
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
